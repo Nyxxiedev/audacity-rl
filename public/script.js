@@ -96,17 +96,22 @@
   /* ---------- application form ---------- */
   var form = document.getElementById("applyForm");
   var toast = document.getElementById("toast");
+  var toastTitle = document.getElementById("toastTitle");
+  var toastBody = document.getElementById("toastBody");
   var toastTimer;
 
-  function showToast() {
+  function showToast(title, body, isError) {
+    toastTitle.textContent = title;
+    toastBody.textContent = body;
+    toast.classList.toggle("toast--error", Boolean(isError));
     toast.classList.add("is-visible");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       toast.classList.remove("is-visible");
-    }, 5000);
+    }, isError ? 7000 : 5000);
   }
 
-  form.addEventListener("submit", function (e) {
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
 
     if (!form.checkValidity()) {
@@ -115,8 +120,34 @@
       return;
     }
 
-    showToast();
-    form.reset();
+    var button = form.querySelector('button[type="submit"]');
+    var originalLabel = button.innerHTML;
+    button.disabled = true;
+    button.textContent = "Sending…";
+
+    try {
+      var payload = Object.fromEntries(new FormData(form).entries());
+      var response = await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      var result = await response.json().catch(function () {
+        return {};
+      });
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.message || "Something went wrong. Try again.");
+      }
+
+      showToast("Application received.", result.message || "We'll be in touch on Discord.");
+      form.reset();
+    } catch (error) {
+      showToast("Couldn't send that.", error.message || "Check your connection and try again.", true);
+    } finally {
+      button.disabled = false;
+      button.innerHTML = originalLabel;
+    }
   });
 
   /* ---------- footer year ---------- */

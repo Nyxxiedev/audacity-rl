@@ -1,30 +1,84 @@
 # Audacity — Rocket League
 
-Single-page site for **Audacity**, a Rocket League collective. Built for information, Discord
-growth, and recruitment.
-
-## Run it
-
-No build step. Open `index.html` directly, or serve the folder:
-
-```bash
-python3 -m http.server 8080
-# then visit http://localhost:8080
-```
+Single-page site for **Audacity**, a Rocket League collective. Node.js + TypeScript server,
+server-rendered EJS page, and a real application endpoint.
 
 ## Stack
 
-Plain HTML, CSS, and vanilla JS. Fonts from Google Fonts (Anton + Inter). The only asset is the
-club emblem at `assets/audacity-badge.webp`.
+- **Node.js + TypeScript** (strict)
+- **Express 5** server
+- **EJS** server-rendered template
+- Typed site content in `src/data/site.ts`
+- Vanilla CSS/JS front end (same V1 visuals)
+- Applications appended to `data/applications.ndjson`
+
+## Run it
+
+```bash
+npm install
+cp .env.example .env      # optional
+npm run dev               # http://localhost:3000
+```
+
+Production:
+
+```bash
+npm run build
+npm start                 # serves dist/server.js
+```
+
+Type check only:
+
+```bash
+npm run typecheck
+```
+
+## Environment
+
+| Variable         | Default | Purpose                          |
+| ---------------- | ------- | -------------------------------- |
+| `PORT`           | `3000`  | HTTP port                        |
+| `DISCORD_INVITE` | placeholder | Discord invite used across CTAs |
+
+Set your real invite in `.env`, or export `DISCORD_INVITE` in the host environment.
+
+## Project structure
+
+```
+src/
+  server.ts        Express app, routes, validation, rate limit
+  data/site.ts     Typed roster / stats / media / principles / socials
+views/
+  index.ejs        Server-rendered page
+public/
+  styles.css       Visual system
+  script.js        Nav, reveals, cursor glow, form POST
+  assets/          Emblem
+data/              Created at boot; application submissions (gitignored)
+```
+
+## API
+
+- `GET /api/health` → `{ ok, uptime }`
+- `POST /api/apply` → validates `handle`, `discord`, `rank`, `role`, `message`, stores an NDJSON
+  record, returns `201 { ok: true }`
+- Basic in-memory rate limit: 5 submissions per IP per 10 minutes.
+
+## Editing content
+
+Roster, stats, media cards, principles, and social links live in `src/data/site.ts`. Form rank/role
+options are shared between the page and server validation, so adding an option in one place keeps
+both in sync.
 
 ## Before going live
 
-- Replace `https://discord.gg/YOUR-INVITE` in `index.html` (two places) with the real invite.
-- Swap the placeholder roster (Vex, Nyx, Kaze, Rook) and stats for real values.
-- Point the media cards at real YouTube / Twitch / TikTok links.
-- Wire the application form to Discord, Formspree, or a backend. It currently only shows a demo toast.
-- Replace the footer social links (`href="#"`) with real profiles.
+- Set `DISCORD_INVITE`.
+- Replace placeholder roster, stats, media links, and social URLs.
+- Decide where applications should go — the NDJSON file is fine for a small org; swap in
+  Discord webhooks, email, or a database for production.
+- Put the app behind HTTPS and a reverse proxy (Caddy/nginx) or deploy to a Node host.
 
-## Sections
+## Design
 
-Hero → ticker → about → roster → stats → media → join (Discord + application) → footer.
+Deep black (`#050506`), electric yellow (`#ffd400`), emblem cyan (`#21c9e8`). Anton display type,
+Inter body. Sections: hero → ticker → about → roster → stats → media → join → footer.

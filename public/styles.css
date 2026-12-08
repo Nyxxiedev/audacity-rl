@@ -1343,6 +1343,16 @@ body.has-pointer .cursor-glow {
   transform: translate(-50%, 0);
 }
 
+.toast--error {
+  border-left-color: #ff5a5a;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
 .toast strong {
   font-family: var(--font-display);
   font-weight: 400;
