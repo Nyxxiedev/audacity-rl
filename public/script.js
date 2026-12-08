@@ -40,28 +40,7 @@
   });
 
   /* ---------- seamless ticker ---------- */
-  var track = document.querySelector(".ticker__track");
-  if (track) track.innerHTML += track.innerHTML;
-
-  /* ---------- cursor glow ---------- */
-  if (!prefersReduced && window.matchMedia("(pointer: fine)").matches) {
-    var glow = document.querySelector(".cursor-glow");
-    var rx = 0, ry = 0, tx = window.innerWidth / 2, ty = window.innerHeight / 2;
-
-    window.addEventListener("pointermove", function (e) {
-      tx = e.clientX;
-      ty = e.clientY;
-      document.body.classList.add("has-pointer");
-    });
-
-    (function loop() {
-      rx += (tx - rx) * 0.09;
-      ry += (ty - ry) * 0.09;
-      glow.style.setProperty("--mx", rx + "px");
-      glow.style.setProperty("--my", ry + "px");
-      requestAnimationFrame(loop);
-    })();
-  }
+  /* ticker removed */
 
   /* ---------- scroll reveal ---------- */
   var revealTargets = document.querySelectorAll(
@@ -111,45 +90,48 @@
     }, isError ? 7000 : 5000);
   }
 
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
+  if (form && toast && toastTitle && toastBody) {
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
 
-    if (!form.checkValidity()) {
-      var firstInvalid = form.querySelector(":invalid");
-      if (firstInvalid) firstInvalid.focus();
-      return;
-    }
-
-    var button = form.querySelector('button[type="submit"]');
-    var originalLabel = button.innerHTML;
-    button.disabled = true;
-    button.textContent = "Sending…";
-
-    try {
-      var payload = Object.fromEntries(new FormData(form).entries());
-      var response = await fetch("/api/apply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      var result = await response.json().catch(function () {
-        return {};
-      });
-
-      if (!response.ok || !result.ok) {
-        throw new Error(result.message || "Something went wrong. Try again.");
+      if (!form.checkValidity()) {
+        var firstInvalid = form.querySelector(":invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
       }
 
-      showToast("Application received.", result.message || "We'll be in touch on Discord.");
-      form.reset();
-    } catch (error) {
-      showToast("Couldn't send that.", error.message || "Check your connection and try again.", true);
-    } finally {
-      button.disabled = false;
-      button.innerHTML = originalLabel;
-    }
-  });
+      var button = form.querySelector('button[type="submit"]');
+      var originalLabel = button.innerHTML;
+      button.disabled = true;
+      button.textContent = "Sending…";
+
+      try {
+        var payload = Object.fromEntries(new FormData(form).entries());
+        var response = await fetch("/api/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        var result = await response.json().catch(function () {
+          return {};
+        });
+
+        if (!response.ok || !result.ok) {
+          throw new Error(result.message || "Something went wrong. Try again.");
+        }
+
+        showToast("Application received.", result.message || "We'll be in touch on Discord.");
+        form.reset();
+      } catch (error) {
+        showToast("Couldn't send that.", error.message || "Check your connection and try again.", true);
+      } finally {
+        button.disabled = false;
+        button.innerHTML = originalLabel;
+      }
+    });
+  }
 
   /* ---------- footer year ---------- */
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();

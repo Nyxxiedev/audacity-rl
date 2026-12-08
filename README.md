@@ -38,9 +38,10 @@ npm run typecheck
 | Variable         | Default | Purpose                          |
 | ---------------- | ------- | -------------------------------- |
 | `PORT`           | `3000`  | HTTP port                        |
-| `DISCORD_INVITE` | placeholder | Discord invite used across CTAs |
+| `DISCORD_INVITE` | `https://discord.gg/uyapdfpjaH` | Discord invite used across CTAs |
 
-Set your real invite in `.env`, or export `DISCORD_INVITE` in the host environment.
+Set your real invite in `.env`, or export `DISCORD_INVITE` in the host environment. `/join`
+redirects straight to this URL.
 
 ## Project structure
 
@@ -49,16 +50,23 @@ src/
   server.ts        Express app, routes, validation, rate limit
   data/site.ts     Typed roster / stats / media / principles / socials
 views/
-  index.ejs        Server-rendered page
+  index.ejs        Home page
+  roster.ejs       Roster page
+  media.ejs        Media page
+  partials/        Shared head/nav and footer
 public/
   styles.css       Visual system
-  script.js        Nav, reveals, cursor glow, form POST
+  script.js        Nav, reveals, form POST
   assets/          Emblem
 data/              Created at boot; application submissions (gitignored)
 ```
 
-## API
+## Routes
 
+- `/` — hero, about, roster preview, stats, media preview, join + application form
+- `/roster` — full roster
+- `/media` — full media grid
+- `/join` — 302 redirect to the Discord invite
 - `GET /api/health` → `{ ok, uptime }`
 - `POST /api/apply` → validates `handle`, `discord`, `rank`, `role`, `message`, stores an NDJSON
   record, returns `201 { ok: true }`
@@ -81,4 +89,4 @@ both in sync.
 ## Design
 
 Deep black (`#050506`), electric yellow (`#ffd400`), emblem cyan (`#21c9e8`). Anton display type,
-Inter body. Sections: hero → ticker → about → roster → stats → media → join → footer.
+Inter body, uppercase throughout. Pages: home, roster, media, Discord redirect.

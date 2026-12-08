@@ -1,0 +1,33 @@
+<%- include("partials/head") %>
+
+    <section class="section page page--media">
+      <div class="section__head section__head--row">
+        <h1 class="page-title">Fresh from<br /><em>the crew</em></h1>
+        <a class="text-link" href="/join">Watch live <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="media__grid media__grid--page">
+        <% site.media.forEach(function (item) { %>
+        <a class="media-card<%= item.tall ? " media-card--tall" : "" %>" href="<%= item.href %>">
+          <div class="media-card__art media-card__art--<%= item.variant %>">
+            <span class="media-card__play" aria-hidden="true">▶</span>
+          </div>
+          <div class="media-card__info">
+            <span class="media-card__kind"><%= item.kind %></span>
+            <h3><%= item.title %></h3>
+            <span class="media-card__date"><%= item.date %></span>
+          </div>
+        </a>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="section page-cta">
+      <h2 class="page-cta__title">More clips<br /><em>every week</em></h2>
+      <div class="page-cta__actions">
+        <a class="btn btn--yellow" href="/join">Join the Discord</a>
+        <a class="btn btn--ghost" href="/roster">Meet the roster <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,30 @@
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <a class="brand brand--footer" href="/" aria-label="Audacity home">
+        <img class="brand__mark" src="/assets/audacity-badge.webp" alt="" width="56" height="56" />
+        <span class="brand__type">AUDACITY</span>
+      </a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="/#about">About</a>
+        <a href="/roster">Roster</a>
+        <a href="/media">Media</a>
+        <a href="<%= discordInvite %>" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <div class="footer__socials">
+        <% site.socials.forEach(function (social) { %>
+        <a href="<%= social.href %>" aria-label="<%= social.label %>"><%= social.short %></a>
+        <% }); %>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"><%= year %></span> Audacity. All clips reserved.</span>
+      <span class="footer__motto">No ceiling. No excuses.</span>
+    </div>
+    <div class="footer__word" aria-hidden="true">AUDACITY</div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

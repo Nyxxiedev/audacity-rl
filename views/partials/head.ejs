@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %></title>
+  <meta name="description" content="<%= description %>" />
+  <link rel="icon" type="image/webp" href="/assets/audacity-badge.webp" />
+  <link rel="apple-touch-icon" href="/assets/audacity-badge.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="/" aria-label="Audacity home">
+      <img class="brand__mark" src="/assets/audacity-badge.webp" alt="" width="44" height="44" />
+      <span class="brand__type">AUDACITY</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/#about" class="<%= active === 'home' ? 'is-active' : '' %>">About</a>
+      <a href="/roster" class="<%= active === 'roster' ? 'is-active' : '' %>">Roster</a>
+      <a href="/media" class="<%= active === 'media' ? 'is-active' : '' %>">Media</a>
+      <a href="/join">Join</a>
+      <a class="btn btn--sm btn--yellow" href="/#join">Apply now</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>

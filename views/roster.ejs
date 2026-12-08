@@ -1,0 +1,44 @@
+<%- include("partials/head") %>
+
+    <section class="section page page--roster">
+      <div class="section__head section__head--row">
+        <h1 class="page-title">The roster</h1>
+        <a class="btn btn--yellow" href="/#join">Apply to compete <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="roster__grid roster__grid--page">
+        <% site.roster.forEach(function (player, index) { %>
+        <article class="player<%= player.feature ? " player--feature" : "" %>">
+          <div class="player__top">
+            <span class="player__tag"><%= player.tag %></span>
+            <span class="player__num"><%= String(index + 1).padStart(2, "0") %></span>
+          </div>
+          <img class="player__mark" src="/assets/audacity-badge.webp" alt="" />
+          <div class="player__meta">
+            <h3 class="player__name"><%= player.name %></h3>
+            <p class="player__role"><%= player.role %></p>
+          </div>
+          <div class="player__bar"></div>
+        </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Team stats">
+      <% site.stats.forEach(function (stat) { %>
+      <div class="stat">
+        <strong><%= stat.value %><% if (stat.suffix) { %><span><%= stat.suffix %></span><% } %></strong>
+        <span><%= stat.label %></span>
+      </div>
+      <% }); %>
+    </section>
+
+    <section class="section page-cta">
+      <h2 class="page-cta__title">Think you can<br /><em>run with us</em></h2>
+      <div class="page-cta__actions">
+        <a class="btn btn--yellow" href="/#join">Send an application</a>
+        <a class="btn btn--ghost" href="/join">Join the Discord <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+<%- include("partials/footer") %>

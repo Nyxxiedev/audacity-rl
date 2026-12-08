@@ -11,8 +11,7 @@ const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "data");
 const APPLICATIONS_FILE = path.join(DATA_DIR, "applications.ndjson");
 
-const discordInvite = process.env.DISCORD_INVITE?.trim() || "https://discord.gg/YOUR-INVITE";
-const discordIsPlaceholder = discordInvite.includes("YOUR-INVITE");
+const discordInvite = process.env.DISCORD_INVITE?.trim() || "https://discord.gg/uyapdfpjaH";
 
 app.disable("x-powered-by");
 app.set("view engine", "ejs");
@@ -30,16 +29,54 @@ app.use((_req, res, next) => {
 /* page                                                                */
 /* ------------------------------------------------------------------ */
 
+type PageMeta = {
+  title: string;
+  description: string;
+  active: "home" | "roster" | "media";
+};
+
+function pageLocals(meta: PageMeta) {
+  return {
+    ...meta,
+    site,
+    discordInvite,
+    year: new Date().getFullYear(),
+  };
+}
+
 app.get("/", (_req, res) => {
   res.render("index", {
-    site,
+    ...pageLocals({
+      title: "Audacity — Rocket League",
+      description:
+        "Audacity is a Rocket League collective. No ceilings. No excuses. Join the Discord, meet the roster, and apply to compete.",
+      active: "home",
+    }),
     ranks: RANKS,
     roles: ROLES,
-    discordInvite,
-    discordIsPlaceholder,
-    year: new Date().getFullYear(),
   });
 });
+
+app.get("/roster", (_req, res) => {
+  res.render("roster", pageLocals({
+    title: "Roster — Audacity",
+    description: "Meet the Audacity Rocket League roster: players, coach, roles, and ranks.",
+    active: "roster",
+  }));
+});
+
+app.get("/media", (_req, res) => {
+  res.render("media", pageLocals({
+    title: "Media — Audacity",
+    description: "Montages, streams, and clips from the Audacity Rocket League crew.",
+    active: "media",
+  }));
+});
+
+app.get("/join", (_req, res) => {
+  res.redirect(302, discordInvite);
+});
+
 
 /* ------------------------------------------------------------------ */
 /* applications                                                        */
